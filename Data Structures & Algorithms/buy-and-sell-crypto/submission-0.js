@@ -1,0 +1,21 @@
+class Solution {
+    /**
+     * @param {number[]} prices
+     * @return {number}
+     */
+    maxProfit(prices) {
+        let minPrice = Infinity
+        let maxProfit = 0
+        
+        prices.forEach(price => {
+            if(price < minPrice) {
+                minPrice = price
+            } else {
+               const profit = price - minPrice
+              maxProfit = Math.max(maxProfit, profit)
+            }
+            
+        })
+        return maxProfit
+    }
+}
